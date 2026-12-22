@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "project": "Project Zero — 末日街區：絕境清場",
+    "zone": "霓虹暴雨街 (Neon Rain Street)",
+    "architecture": "v2.0 Separated Base Map + Independent Transparent Props",
+    "map_width": 2600,
+    "map_height": 1800,
+    "character_ref_height_px": 54,
+    "character_visible_height_px": 44,
+    "y_sort_rule": "Sort entities and props by bottom Y (world_y = pos_y) using bottom-center anchor (0.5, 1.0)",
+    "excluded_runtime_hazards": [
+      "puddles",
+      "electric_boxes",
+      "rain_streaks",
+      "oil_barrels",
+      "characters",
+      "weapons"
+    ]
+  },
+  "maps": [
+    {
+      "id": "map_neon_base_a",
+      "file": "./assets/maps/neon/map_neon_base_a.png",
+      "width": 2600,
+      "height": 1800
+    },
+    {
+      "id": "map_neon_base_b",
+      "file": "./assets/maps/neon/map_neon_base_b.png",
+      "width": 2600,
+      "height": 1800
+    },
+    {
+      "id": "map_neon_base_c",
+      "file": "./assets/maps/neon/map_neon_base_c.png",
+      "width": 2600,
+      "height": 1800
+    },
+    {
+      "id": "map_neon_base_d",
+      "file": "./assets/maps/neon/map_neon_base_d.png",
+      "width": 2600,
+      "height": 1800
+    },
+    {
+      "id": "map_neon_base_e",
+      "file": "./assets/maps/neon/map_neon_base_e.png",
+      "width": 2600,
+      "height": 1800
+    }
+  ],
+  "props": [
+    {
+      "id": "neon_vending_machine",
+      "name_zh": "日本自動販賣機",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_vending_machine.png",
+      "width": 45,
+      "height": 88,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 4,
+        "y": 63,
+        "w": 38,
+        "h": 25
+      }
+    },
+    {
+      "id": "neon_phone_booth",
+      "name_zh": "舊式電話亭",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_phone_booth.png",
+      "width": 53,
+      "height": 96,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 4,
+        "y": 69,
+        "w": 45,
+        "h": 27
+      }
+    },
+    {
+      "id": "neon_lightbox_stand",
+      "name_zh": "落地霓虹燈箱",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_lightbox_stand.png",
+      "width": 55,
+      "height": 90,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 6,
+        "y": 68,
+        "w": 44,
+        "h": 22
+      }
+    },
+    {
+      "id": "neon_aframe_sign",
+      "name_zh": "A字招牌架",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_aframe_sign.png",
+      "width": 56,
+      "height": 66,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 6,
+        "y": 46,
+        "w": 45,
+        "h": 20
+      }
+    },
+    {
+      "id": "neon_newspaper_box",
+      "name_zh": "街頭報紙箱",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_newspaper_box.png",
+      "width": 38,
+      "height": 66,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 3,
+        "y": 45,
+        "w": 32,
+        "h": 21
+      }
+    },
+    {
+      "id": "neon_mailbox",
+      "name_zh": "街頭郵筒",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_mailbox.png",
+      "width": 33,
+      "height": 72,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 4,
+        "y": 52,
+        "w": 25,
+        "h": 20
+      }
+    },
+    {
+      "id": "neon_bus_stop",
+      "name_zh": "巴士站牌",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_bus_stop.png",
+      "width": 25,
+      "height": 96,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 3,
+        "y": 73,
+        "w": 19,
+        "h": 23
+      }
+    },
+    {
+      "id": "neon_street_barrier_h",
+      "name_zh": "街頭鐵馬路障(橫)",
+      "category": "medium_prop",
+      "file": "./assets/props/neon/neon_street_barrier_h.png",
+      "width": 96,
+      "height": 73,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "hitbox": {
+        "x": 5,
+        "y": 50,
+        "w": 86,
+        "h": 23
+      }
+    }
+  ]
+}

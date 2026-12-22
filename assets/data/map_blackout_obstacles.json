@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "project": "Project Zero — 末日街區：絕境清場",
+    "zone": "漆黑封鎖街 (Blackout Street)",
+    "width": 2600,
+    "height": 1800,
+    "origin": "top-left",
+    "mask_legend": {
+      "walkable": "#000000",
+      "blocked": "#FFFFFF"
+    },
+    "relative_asset_root": "./assets/"
+  },
+  "maps": {
+    "map_blackout_a": [
+      {
+        "kind": "trash_can",
+        "x": 270,
+        "y": 180,
+        "w": 115,
+        "h": 145
+      },
+      {
+        "kind": "wooden_pallet",
+        "x": 790,
+        "y": 195,
+        "w": 125,
+        "h": 110
+      },
+      {
+        "kind": "abandoned_bus",
+        "x": 1115,
+        "y": 60,
+        "w": 160,
+        "h": 415
+      },
+      {
+        "kind": "blue_sedan",
+        "x": 1375,
+        "y": 255,
+        "w": 290,
+        "h": 215
+      },
+      {
+        "kind": "fallen_tree",
+        "x": 1995,
+        "y": 130,
+        "w": 325,
+        "h": 275
+      },
+      {
+        "kind": "bus_stop_sign",
+        "x": 1040,
+        "y": 465,
+        "w": 50,
+        "h": 205
+      },
+      {
+        "kind": "telephone_booth",
+        "x": 1690,
+        "y": 520,
+        "w": 85,
+        "h": 170
+      },
+      {
+        "kind": "fire_hydrant",
+        "x": 2110,
+        "y": 635,
+        "w": 55,
+        "h": 85
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 785,
+        "y": 705,
+        "w": 150,
+        "h": 90
+      },
+      {
+        "kind": "silver_van",
+        "x": 140,
+        "y": 865,
+        "w": 285,
+        "h": 175
+      },
+      {
+        "kind": "yellow_taxi",
+        "x": 2280,
+        "y": 710,
+        "w": 300,
+        "h": 185
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 600,
+        "y": 1015,
+        "w": 155,
+        "h": 90
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1750,
+        "y": 1000,
+        "w": 140,
+        "h": 120
+      },
+      {
+        "kind": "broken_wall",
+        "x": 0,
+        "y": 1155,
+        "w": 215,
+        "h": 150
+      },
+      {
+        "kind": "broken_wall",
+        "x": 340,
+        "y": 1155,
+        "w": 240,
+        "h": 150
+      },
+      {
+        "kind": "broken_wall",
+        "x": 755,
+        "y": 1155,
+        "w": 210,
+        "h": 245
+      },
+      {
+        "kind": "broken_wall",
+        "x": 710,
+        "y": 1590,
+        "w": 260,
+        "h": 210
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1000,
+        "y": 1480,
+        "w": 90,
+        "h": 175
+      },
+      {
+        "kind": "red_hatchback",
+        "x": 1350,
+        "y": 1465,
+        "w": 145,
+        "h": 255
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 1515,
+        "y": 1330,
+        "w": 90,
+        "h": 170
+      },
+      {
+        "kind": "trash_can",
+        "x": 2185,
+        "y": 1245,
+        "w": 125,
+        "h": 115
+      }
+    ],
+    "map_blackout_b": [
+      {
+        "kind": "trash_can",
+        "x": 270,
+        "y": 180,
+        "w": 115,
+        "h": 145
+      },
+      {
+        "kind": "broken_wall",
+        "x": 715,
+        "y": 65,
+        "w": 245,
+        "h": 230
+      },
+      {
+        "kind": "broken_wall",
+        "x": 0,
+        "y": 470,
+        "w": 215,
+        "h": 145
+      },
+      {
+        "kind": "broken_wall",
+        "x": 340,
+        "y": 470,
+        "w": 240,
+        "h": 145
+      },
+      {
+        "kind": "broken_wall",
+        "x": 745,
+        "y": 410,
+        "w": 215,
+        "h": 205
+      },
+      {
+        "kind": "blue_sedan",
+        "x": 1110,
+        "y": 145,
+        "w": 145,
+        "h": 265
+      },
+      {
+        "kind": "telephone_booth",
+        "x": 1525,
+        "y": 205,
+        "w": 85,
+        "h": 170
+      },
+      {
+        "kind": "police_barricade",
+        "x": 2035,
+        "y": 285,
+        "w": 140,
+        "h": 140
+      },
+      {
+        "kind": "bus_stop_sign",
+        "x": 1695,
+        "y": 520,
+        "w": 50,
+        "h": 205
+      },
+      {
+        "kind": "fire_hydrant",
+        "x": 2065,
+        "y": 635,
+        "w": 55,
+        "h": 85
+      },
+      {
+        "kind": "abandoned_bus",
+        "x": 2170,
+        "y": 665,
+        "w": 430,
+        "h": 230
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 785,
+        "y": 705,
+        "w": 150,
+        "h": 90
+      },
+      {
+        "kind": "red_hatchback",
+        "x": 140,
+        "y": 890,
+        "w": 285,
+        "h": 155
+      },
+      {
+        "kind": "yellow_taxi",
+        "x": 715,
+        "y": 1105,
+        "w": 295,
+        "h": 195
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1750,
+        "y": 1000,
+        "w": 140,
+        "h": 120
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1000,
+        "y": 1480,
+        "w": 90,
+        "h": 175
+      },
+      {
+        "kind": "silver_van",
+        "x": 1340,
+        "y": 1445,
+        "w": 155,
+        "h": 295
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 1515,
+        "y": 1330,
+        "w": 90,
+        "h": 170
+      },
+      {
+        "kind": "trash_can",
+        "x": 2310,
+        "y": 1160,
+        "w": 125,
+        "h": 115
+      },
+      {
+        "kind": "fallen_tree",
+        "x": 2065,
+        "y": 1340,
+        "w": 325,
+        "h": 275
+      }
+    ],
+    "map_blackout_c": [
+      {
+        "kind": "trash_can",
+        "x": 270,
+        "y": 180,
+        "w": 115,
+        "h": 145
+      },
+      {
+        "kind": "wooden_pallet",
+        "x": 790,
+        "y": 195,
+        "w": 125,
+        "h": 110
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1000,
+        "y": 155,
+        "w": 90,
+        "h": 175
+      },
+      {
+        "kind": "yellow_taxi",
+        "x": 1340,
+        "y": 275,
+        "w": 150,
+        "h": 255
+      },
+      {
+        "kind": "broken_wall",
+        "x": 1620,
+        "y": 155,
+        "w": 235,
+        "h": 150
+      },
+      {
+        "kind": "broken_wall",
+        "x": 2050,
+        "y": 155,
+        "w": 275,
+        "h": 150
+      },
+      {
+        "kind": "broken_wall",
+        "x": 2435,
+        "y": 155,
+        "w": 165,
+        "h": 150
+      },
+      {
+        "kind": "broken_wall",
+        "x": 2340,
+        "y": 480,
+        "w": 260,
+        "h": 155
+      },
+      {
+        "kind": "silver_van",
+        "x": 385,
+        "y": 500,
+        "w": 295,
+        "h": 300
+      },
+      {
+        "kind": "bus_stop_sign",
+        "x": 1040,
+        "y": 465,
+        "w": 50,
+        "h": 205
+      },
+      {
+        "kind": "telephone_booth",
+        "x": 1690,
+        "y": 520,
+        "w": 85,
+        "h": 170
+      },
+      {
+        "kind": "fire_hydrant",
+        "x": 2110,
+        "y": 635,
+        "w": 55,
+        "h": 85
+      },
+      {
+        "kind": "blue_sedan",
+        "x": 2280,
+        "y": 710,
+        "w": 300,
+        "h": 185
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 785,
+        "y": 705,
+        "w": 150,
+        "h": 90
+      },
+      {
+        "kind": "red_hatchback",
+        "x": 140,
+        "y": 885,
+        "w": 280,
+        "h": 155
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 600,
+        "y": 1015,
+        "w": 155,
+        "h": 90
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1750,
+        "y": 1000,
+        "w": 140,
+        "h": 120
+      },
+      {
+        "kind": "wooden_pallet",
+        "x": 75,
+        "y": 1220,
+        "w": 125,
+        "h": 90
+      },
+      {
+        "kind": "fallen_tree",
+        "x": 215,
+        "y": 1245,
+        "w": 325,
+        "h": 275
+      },
+      {
+        "kind": "abandoned_bus",
+        "x": 1115,
+        "y": 1285,
+        "w": 155,
+        "h": 410
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 1515,
+        "y": 1330,
+        "w": 90,
+        "h": 170
+      },
+      {
+        "kind": "trash_can",
+        "x": 2185,
+        "y": 1245,
+        "w": 125,
+        "h": 115
+      }
+    ],
+    "map_blackout_d": [
+      {
+        "kind": "fallen_tree",
+        "x": 220,
+        "y": 145,
+        "w": 325,
+        "h": 275
+      },
+      {
+        "kind": "police_barricade",
+        "x": 995,
+        "y": 155,
+        "w": 90,
+        "h": 175
+      },
+      {
+        "kind": "blue_sedan",
+        "x": 1350,
+        "y": 225,
+        "w": 140,
+        "h": 260
+      },
+      {
+        "kind": "trash_can",
+        "x": 2330,
+        "y": 425,
+        "w": 65,
+        "h": 100
+      },
+      {
+        "kind": "wooden_pallet",
+        "x": 2435,
+        "y": 395,
+        "w": 125,
+        "h": 110
+      },
+      {
+        "kind": "fire_hydrant",
+        "x": 1540,
+        "y": 635,
+        "w": 55,
+        "h": 90
+      },
+      {
+        "kind": "telephone_booth",
+        "x": 1690,
+        "y": 520,
+        "w": 85,
+        "h": 170
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 785,
+        "y": 705,
+        "w": 150,
+        "h": 90
+      },
+      {
+        "kind": "abandoned_bus",
+        "x": 110,
+        "y": 835,
+        "w": 450,
+        "h": 210
+      },
+      {
+        "kind": "silver_van",
+        "x": 2255,
+        "y": 690,
+        "w": 290,
+        "h": 185
+      },
+      {
+        "kind": "bus_stop_sign",
+        "x": 910,
+        "y": 905,
+        "w": 50,
+        "h": 205
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1750,
+        "y": 1000,
+        "w": 140,
+        "h": 120
+      },
+      {
+        "kind": "red_hatchback",
+        "x": 1570,
+        "y": 1140,
+        "w": 260,
+        "h": 220
+      },
+      {
+        "kind": "broken_wall",
+        "x": 2045,
+        "y": 1155,
+        "w": 210,
+        "h": 150
+      },
+      {
+        "kind": "broken_wall",
+        "x": 2375,
+        "y": 1155,
+        "w": 225,
+        "h": 150
+      },
+      {
+        "kind": "broken_wall",
+        "x": 1635,
+        "y": 1505,
+        "w": 265,
+        "h": 295
+      },
+      {
+        "kind": "wooden_pallet",
+        "x": 2240,
+        "y": 1570,
+        "w": 155,
+        "h": 125
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 1515,
+        "y": 1330,
+        "w": 90,
+        "h": 170
+      },
+      {
+        "kind": "yellow_taxi",
+        "x": 1350,
+        "y": 1465,
+        "w": 145,
+        "h": 255
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1000,
+        "y": 1480,
+        "w": 90,
+        "h": 175
+      },
+      {
+        "kind": "trash_can",
+        "x": 755,
+        "y": 1585,
+        "w": 115,
+        "h": 125
+      }
+    ],
+    "map_blackout_e": [
+      {
+        "kind": "broken_wall",
+        "x": 0,
+        "y": 270,
+        "w": 405,
+        "h": 145
+      },
+      {
+        "kind": "broken_wall",
+        "x": 705,
+        "y": 270,
+        "w": 250,
+        "h": 225
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 995,
+        "y": 325,
+        "w": 85,
+        "h": 170
+      },
+      {
+        "kind": "silver_van",
+        "x": 1110,
+        "y": 105,
+        "w": 155,
+        "h": 285
+      },
+      {
+        "kind": "telephone_booth",
+        "x": 1635,
+        "y": 110,
+        "w": 85,
+        "h": 170
+      },
+      {
+        "kind": "trash_can",
+        "x": 2365,
+        "y": 475,
+        "w": 65,
+        "h": 95
+      },
+      {
+        "kind": "wooden_pallet",
+        "x": 2455,
+        "y": 480,
+        "w": 125,
+        "h": 105
+      },
+      {
+        "kind": "red_hatchback",
+        "x": 630,
+        "y": 545,
+        "w": 260,
+        "h": 215
+      },
+      {
+        "kind": "fire_hydrant",
+        "x": 1650,
+        "y": 635,
+        "w": 55,
+        "h": 90
+      },
+      {
+        "kind": "bus_stop_sign",
+        "x": 2060,
+        "y": 545,
+        "w": 50,
+        "h": 180
+      },
+      {
+        "kind": "abandoned_bus",
+        "x": 2125,
+        "y": 660,
+        "w": 435,
+        "h": 215
+      },
+      {
+        "kind": "yellow_taxi",
+        "x": 125,
+        "y": 890,
+        "w": 310,
+        "h": 155
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 600,
+        "y": 1015,
+        "w": 155,
+        "h": 90
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1750,
+        "y": 1000,
+        "w": 140,
+        "h": 120
+      },
+      {
+        "kind": "trash_can",
+        "x": 30,
+        "y": 1150,
+        "w": 65,
+        "h": 95
+      },
+      {
+        "kind": "wooden_pallet",
+        "x": 0,
+        "y": 1295,
+        "w": 70,
+        "h": 105
+      },
+      {
+        "kind": "fallen_tree",
+        "x": 220,
+        "y": 1290,
+        "w": 325,
+        "h": 275
+      },
+      {
+        "kind": "police_barricade",
+        "x": 1000,
+        "y": 1480,
+        "w": 90,
+        "h": 175
+      },
+      {
+        "kind": "blue_sedan",
+        "x": 1345,
+        "y": 1465,
+        "w": 145,
+        "h": 265
+      },
+      {
+        "kind": "jersey_barrier",
+        "x": 1515,
+        "y": 1330,
+        "w": 90,
+        "h": 170
+      },
+      {
+        "kind": "broken_wall",
+        "x": 2040,
+        "y": 1385,
+        "w": 320,
+        "h": 155
+      }
+    ]
+  }
+}
