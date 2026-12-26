@@ -15,11 +15,14 @@
     touch-action: none;
   }
   html, body {
+    position: fixed;
+    inset: 0;
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;
+    height: var(--app-h, 100dvh);
     overflow: hidden;
+    overscroll-behavior: none;
     background: #0d1117;
     color: #f8fafc;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang HK", "Microsoft JhengHei", monospace;
@@ -294,27 +297,77 @@
     pointer-events: none;
     text-align: center;
     white-space: nowrap;
+    z-index: 25;
+  }
+  @keyframes affixBounce {
+    0%   { transform: translateX(-50%) translateY(0) scale(0.92); }
+    20%  { transform: translateX(-50%) translateY(-10px) scale(1.08); }
+    40%  { transform: translateX(-50%) translateY(2px) scale(0.98); }
+    60%  { transform: translateX(-50%) translateY(-6px) scale(1.05); }
+    80%  { transform: translateX(-50%) translateY(0) scale(1.0); }
+    100% { transform: translateX(-50%) translateY(-3px) scale(1.03); }
+  }
+  #bannerMsg.affix-banner {
+    --affix-color: #facc15;
+    top: 18%;
+    white-space: normal;
+    width: max-content;
+    max-width: min(92vw, 460px);
+    padding: 10px 16px;
+    line-height: 1.38;
+    border: 2px solid var(--affix-color);
+    background: rgba(9, 13, 24, 0.94);
+    box-shadow: 0 0 22px rgba(0, 0, 0, 0.65), 0 0 14px var(--affix-color);
+    animation: affixBounce 0.55s ease-in-out infinite;
+  }
+  .affix-kicker {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #cbd5e1;
+  }
+  .affix-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--affix-color);
+    text-shadow: 0 2px 0 #000;
+    margin: 1px 0 2px;
+  }
+  .affix-desc {
+    font-size: 12px;
+    font-weight: bold;
+    color: #f8fafc;
+  }
+  .affix-tip {
+    font-size: 11px;
+    font-weight: normal;
+    color: #fde047;
+    margin-top: 2px;
   }
   .overlay-screen {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: var(--app-h, 100dvh);
     background: rgba(8, 12, 20, 0.78);
     backdrop-filter: blur(3px);
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 12px;
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     z-index: 40;
   }
+  .overlay-screen, .overlay-screen * { touch-action: pan-y; }
   .overlay-screen.hidden { display: none; }
   .panel {
     width: 100%;
     max-width: 500px;
-    max-height: 92vh;
-    max-height: 92dvh;
+    max-height: calc(var(--app-h, 100dvh) - 16px);
+    margin: auto;
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
     background: rgba(17, 24, 39, 0.96);
@@ -325,6 +378,16 @@
     display: flex;
     flex-direction: column;
     gap: 11px;
+  }
+  .menu-header {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .menu-body, .menu-col-left, .menu-col-right, .menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
   .game-title {
     font-size: 28px;
@@ -422,22 +485,37 @@
     border-color: #4ade80;
     color: #ffffff;
   }
-  .hp-choices { display: flex; gap: 5px; }
-  .hp-mini-btn {
-    padding: 4px 9px;
-    border-radius: 6px;
+  .wep-inf-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .wep-inf-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wep-inf-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+  .wep-inf-btn {
+    padding: 5px 2px;
+    border-radius: 5px;
     border: 1px solid #475569;
     background: #1e293b;
-    color: #cbd5e1;
-    font-size: 12px;
+    color: #94a3b8;
+    font-size: 11px;
     font-weight: bold;
     cursor: pointer;
     font-family: inherit;
+    line-height: 1.1;
   }
-  .hp-mini-btn.active {
-    background: #0284c7;
-    border-color: #38bdf8;
-    color: #fff;
+  .wep-inf-btn.on {
+    background: #15803d;
+    border-color: #4ade80;
+    color: #ffffff;
   }
   .zombie-checks {
     display: grid;
@@ -676,6 +754,7 @@
     touch-action: none;
     cursor: grab;
   }
+  .overlay-screen #fullMapCanvas { touch-action: none; }
   #fullMapCanvas.dragging { cursor: grabbing; }
   .map-hint { font-size: 11px; color: #94a3b8; text-align: center; margin-top: -4px; }
   .map-legend {
@@ -715,6 +794,69 @@
   @media (orientation: landscape) and (max-width: 720px) {
     #weaponBarWrap { transform: translateX(-50%) scale(0.76); }
   }
+  /* 手機橫屏緊湊雙欄比例排版：盡量無需捲動即可操作，仍保留 pan-y 捲動 fallback */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .overlay-screen {
+      padding: max(5px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    }
+    .panel {
+      max-height: calc(var(--app-h, 100dvh) - 10px);
+      padding: 9px 12px;
+      gap: 6px;
+      border-radius: 11px;
+    }
+    #menuScreen .panel {
+      max-width: 760px;
+      padding: 8px 12px;
+      gap: 6px;
+    }
+    .menu-header {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+    }
+    .menu-header .game-title { font-size: 19px; letter-spacing: 1.5px; text-shadow: 0 2px 0 #713f12; }
+    .menu-header .game-subtitle { font-size: 11px; margin-top: 0; }
+    .menu-body {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .menu-col-left, .menu-col-right { gap: 5px; }
+    .mode-tabs { gap: 5px; }
+    .tab-btn { padding: 5px 6px; font-size: 12px; border-radius: 6px; }
+    .mode-section { gap: 5px; }
+    .diff-grid { gap: 5px; }
+    .choice-btn { padding: 6px 4px; font-size: 12px; border-radius: 6px; }
+    .info-box { padding: 5px 7px; font-size: 11px; line-height: 1.3; }
+    .setting-row { padding: 4px 7px; font-size: 11px; border-radius: 6px; }
+    .toggle-btn { padding: 3px 8px; font-size: 11px; }
+    .wep-inf-wrap { gap: 4px; }
+    .wep-inf-grid { gap: 3px; }
+    .wep-inf-btn { padding: 4px 1px; font-size: 10px; }
+    .zombie-checks { padding: 4px 7px; gap: 3px 8px; font-size: 11px; }
+    .scene-box { padding: 6px 7px; gap: 4px; border-radius: 7px; }
+    .scene-label { font-size: 11px; }
+    .scene-grid { gap: 4px; }
+    .scene-btn { padding: 5px 2px; font-size: 11px; border-radius: 6px; }
+    .scene-desc { font-size: 10px; line-height: 1.25; }
+    .menu-actions {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 6px;
+    }
+    .primary-btn { padding: 8px 6px; font-size: 13px; border-radius: 8px; }
+    .guide-open-btn { padding: 7px 6px; font-size: 12px; border-radius: 8px; }
+    .hint-bar { font-size: 10px; line-height: 1.3; padding-top: 4px; }
+    #guideScreen .panel { max-width: 680px; }
+    #guideScreen .game-title { font-size: 18px !important; }
+    .guide-pane { max-height: calc(var(--app-h, 100dvh) - 140px); }
+    #pauseScreen .panel, #endScreen .panel { max-width: 420px; gap: 7px; }
+    #mapScreen .panel { max-width: 720px; padding: 7px 10px; gap: 5px; }
+    #fullMapCanvas { max-height: calc(var(--app-h, 100dvh) - 118px); width: auto; margin: 0 auto; }
+  }
   /* 直屏 HUD：頂層武器欄 0.7x，下層 HP/喪屍靠左、小地圖/暫停/全螢幕靠右 */
   @media (orientation: portrait) {
     #weaponBarWrap {
@@ -751,7 +893,7 @@
       <div id="hpFill"></div>
       <div id="hpText">HP 100 / 100</div>
     </div>
-    <div id="statusText">殭屍剩餘：75 / 75</div>
+    <div id="statusText">喪屍剩餘：75 / 75</div>
   </div>
 
   <div id="weaponBarWrap">
@@ -780,71 +922,83 @@
 
 <div id="menuScreen" class="overlay-screen">
   <div class="panel">
-    <div class="game-title">Project Zero</div>
-    <div class="game-subtitle">末日街區：絕境清場</div>
-
-    <div class="mode-tabs">
-      <button id="tabClear" class="tab-btn active" type="button">清場模式</button>
-      <button id="tabEndless" class="tab-btn" type="button">無盡模式</button>
+    <div class="menu-header">
+      <div class="game-title">Project Zero</div>
+      <div class="game-subtitle">末日街區：絕境清場</div>
     </div>
 
-    <div id="clearSection" class="mode-section">
-      <div class="diff-grid">
-        <button class="choice-btn" data-diff="easy" type="button">簡單</button>
-        <button class="choice-btn active" data-diff="normal" type="button">普通</button>
-        <button class="choice-btn" data-diff="hard" type="button">困難</button>
-      </div>
-      <div id="diffDesc" class="info-box">
-        殭屍 75 隻｜移速 100%｜怪種均衡｜武器 10・醫療包 4
-      </div>
-    </div>
+    <div class="menu-body">
+      <div class="menu-col-left">
+        <div class="mode-tabs">
+          <button id="tabClear" class="tab-btn active" type="button">清場模式</button>
+          <button id="tabEndless" class="tab-btn" type="button">無盡模式</button>
+        </div>
 
-    <div id="endlessSection" class="mode-section hidden">
-      <div class="setting-row">
-        <span>血量無限</span>
-        <button id="toggleInfHp" class="toggle-btn" type="button">關閉</button>
-      </div>
-      <div id="startHpRow" class="setting-row">
-        <span>初始血量</span>
-        <div class="hp-choices">
-          <button class="hp-mini-btn active" data-hp="100" type="button">100</button>
-          <button class="hp-mini-btn" data-hp="150" type="button">150</button>
-          <button class="hp-mini-btn" data-hp="200" type="button">200</button>
+        <div id="clearSection" class="mode-section">
+          <div class="diff-grid">
+            <button class="choice-btn" data-diff="easy" type="button">簡單</button>
+            <button class="choice-btn active" data-diff="normal" type="button">普通</button>
+            <button class="choice-btn" data-diff="hard" type="button">困難</button>
+          </div>
+          <div id="diffDesc" class="info-box">
+            喪屍 75 隻｜移速 100%｜怪種均衡｜武器 10・醫療包 4
+          </div>
+        </div>
+
+        <div id="endlessSection" class="mode-section hidden">
+          <div class="setting-row">
+            <span>血量無限</span>
+            <button id="toggleInfHp" class="toggle-btn" type="button">關閉</button>
+          </div>
+          <div class="setting-row wep-inf-wrap">
+            <div class="wep-inf-head">
+              <span>武器無限（可單選）</span>
+              <button id="toggleInfWep" class="toggle-btn" type="button">關閉</button>
+            </div>
+            <div id="infWeaponGrid" class="wep-inf-grid">
+              <button class="wep-inf-btn" data-wid="pistol" type="button">手槍</button>
+              <button class="wep-inf-btn" data-wid="shotgun" type="button">散彈</button>
+              <button class="wep-inf-btn" data-wid="mg" type="button">機槍</button>
+              <button class="wep-inf-btn" data-wid="sniper" type="button">狙擊</button>
+              <button class="wep-inf-btn" data-wid="rpg" type="button">RPG</button>
+              <button class="wep-inf-btn" data-wid="flame" type="button">火槍</button>
+            </div>
+          </div>
+          <div class="zombie-checks">
+            <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="normal" checked /> 普通喪屍</label>
+            <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="runner" checked /> 疾走喪屍</label>
+            <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="tank" checked /> 坦克喪屍</label>
+            <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="exploder" checked /> 自爆喪屍</label>
+          </div>
         </div>
       </div>
-      <div class="setting-row">
-        <span>武器無限（全解鎖 6 把）</span>
-        <button id="toggleInfWep" class="toggle-btn" type="button">關閉</button>
-      </div>
-      <div class="zombie-checks">
-        <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="normal" checked /> 普通殭屍</label>
-        <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="runner" checked /> 疾走殭屍</label>
-        <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="tank" checked /> 巨型坦克</label>
-        <label class="z-check-label"><input type="checkbox" class="z-type-cb" value="exploder" checked /> 自爆殭屍</label>
-      </div>
-    </div>
 
-    <div class="scene-box">
-      <div class="scene-label">
-        <span>選擇作戰街區</span>
-        <span id="sceneBadge" style="color:#facc15;">漆黑封鎖街</span>
-      </div>
-      <div class="scene-grid">
-        <button class="scene-btn active" data-scene="dark" type="button">漆黑封鎖街</button>
-        <button class="scene-btn" data-scene="neon" type="button">霓虹暴雨街</button>
-        <button class="scene-btn" data-scene="sunset" type="button">黃昏貨櫃場</button>
-      </div>
-      <div id="sceneDesc" class="scene-desc">
-        暗夜封鎖柏油街區，含廢墟牆、報廢車與可引爆紅色石油氣罐（爆炸清怪）。
-      </div>
-    </div>
+      <div class="menu-col-right">
+        <div class="scene-box">
+          <div class="scene-label">
+            <span>選擇作戰街區</span>
+            <span id="sceneBadge" style="color:#facc15;">漆黑封鎖街</span>
+          </div>
+          <div class="scene-grid">
+            <button class="scene-btn active" data-scene="dark" type="button">漆黑封鎖街</button>
+            <button class="scene-btn" data-scene="neon" type="button">霓虹暴雨街</button>
+            <button class="scene-btn" data-scene="sunset" type="button">黃昏貨櫃場</button>
+          </div>
+          <div id="sceneDesc" class="scene-desc">
+            暗夜封鎖柏油街區，含廢墟牆、報廢車與可引爆紅色石油氣罐（爆炸清怪）。
+          </div>
+        </div>
 
-    <button id="startMainBtn" class="primary-btn" type="button">▶ 開始清場</button>
-    <button id="openGuideBtn" class="guide-open-btn" type="button">📖 《絕境指南》</button>
+        <div class="menu-actions">
+          <button id="startMainBtn" class="primary-btn" type="button">▶ 開始清場</button>
+          <button id="openGuideBtn" class="guide-open-btn" type="button">📖 《絕境指南》</button>
+        </div>
 
-    <div class="hint-bar">
-      手機：左下搖桿移動・空白處點擊/按住攻擊・右下切槍<br />
-      電腦：WASD 移動・滑鼠攻擊・Q/E 或 1~6 切槍・M 戰術全圖・P 暫停
+        <div class="hint-bar">
+          手機：左下搖桿移動・空白處點擊/按住攻擊・右下切槍<br />
+          電腦：WASD 移動・滑鼠攻擊・Q/E 或 1~6 切槍・M 戰術全圖・P 暫停
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1207,7 +1361,7 @@
 
     withBust(src) {
       if (typeof window !== 'undefined' && window.location && window.location.protocol !== 'file:') {
-        return src + (src.indexOf('?') === -1 ? '?v=14' : '&v=14');
+        return src + (src.indexOf('?') === -1 ? '?v=15' : '&v=15');
       }
       return src;
     },
@@ -1728,17 +1882,47 @@
   const FIST_WEAPON = { id: 'fist', name: '空拳推擊', dmg: 8, cd: 0.50, range: 58, knock: 340 };
 
   const ZOMBIE_TYPES = {
-    normal:   { name: '普通殭屍', hp: 40,  speed: 64,  dmg: 10, r: 15, color: '#6ea352', shirt: '#475569', kbRes: 1.0,  desc: '數量最多，中慢移速負責圍堵走位。' },
-    runner:   { name: '疾走殭屍', hp: 25,  speed: 122, dmg: 8,  r: 13, color: '#8ecae6', shirt: '#991b1b', kbRes: 1.2,  desc: '血薄但衝刺極快，需用散彈或機槍攔截。' },
-    tank:     { name: '巨型坦克', hp: 180, speed: 48,  dmg: 25, r: 23, color: '#71717a', shirt: '#18181b', kbRes: 0.25, desc: '超高血量與傷害且抗擊退，適合狙擊或 RPG。' },
-    exploder: { name: '自爆殭屍', hp: 35,  speed: 84,  dmg: 12, r: 16, color: '#f97316', shirt: '#7f1d1d', kbRes: 0.9,  desc: '血量歸零後 0.35 秒必定自爆（110px 範圍 35 傷並連鎖引爆）。' }
+    normal:   { name: '普通喪屍', hp: 40,  speed: 64,  dmg: 10, r: 15, color: '#6ea352', shirt: '#475569', kbRes: 1.0,  desc: '數量最多，中慢移速負責圍堵走位。' },
+    runner:   { name: '疾走喪屍', hp: 25,  speed: 122, dmg: 8,  r: 13, color: '#8ecae6', shirt: '#991b1b', kbRes: 1.2,  desc: '血薄但衝刺極快，需用散彈或機槍攔截。' },
+    tank:     { name: '坦克喪屍', hp: 180, speed: 48,  dmg: 25, r: 23, color: '#71717a', shirt: '#18181b', kbRes: 0.25, desc: '超高血量與傷害且抗擊退，適合狙擊或 RPG。' },
+    exploder: { name: '自爆喪屍', hp: 35,  speed: 84,  dmg: 12, r: 16, color: '#f97316', shirt: '#7f1d1d', kbRes: 0.9,  desc: '血量歸零後 0.35 秒必定自爆（110px 範圍 35 傷並連鎖引爆）。' }
   };
 
   const DIFFICULTIES = {
-    easy:   { label: '簡單', count: 50,  spdMul: 0.85, weights: { normal: 72, runner: 14, tank: 6,  exploder: 8  }, weapons: 12, medkits: 6, desc: '殭屍 50 隻｜移速 85%｜普通怪為主｜武器 12・醫療包 6' },
-    normal: { label: '普通', count: 75,  spdMul: 1.00, weights: { normal: 54, runner: 20, tank: 12, exploder: 14 }, weapons: 10, medkits: 4, desc: '殭屍 75 隻｜移速 100%｜怪種均衡｜武器 10・醫療包 4' },
-    hard:   { label: '困難', count: 100, spdMul: 1.15, weights: { normal: 36, runner: 28, tank: 16, exploder: 20 }, weapons: 8,  medkits: 3, desc: '殭屍 100 隻｜移速 115%｜特殊怪比例高｜武器 8・醫療包 3' }
+    easy:   { label: '簡單', count: 50,  spdMul: 0.85, weights: { normal: 72, runner: 14, tank: 6,  exploder: 8  }, weapons: 12, medkits: 6, desc: '喪屍 50 隻｜移速 85%｜普通怪為主｜武器 12・醫療包 6' },
+    normal: { label: '普通', count: 75,  spdMul: 1.00, weights: { normal: 54, runner: 20, tank: 12, exploder: 14 }, weapons: 10, medkits: 4, desc: '喪屍 75 隻｜移速 100%｜怪種均衡｜武器 10・醫療包 4' },
+    hard:   { label: '困難', count: 100, spdMul: 1.15, weights: { normal: 36, runner: 28, tank: 16, exploder: 20 }, weapons: 8,  medkits: 3, desc: '喪屍 100 隻｜移速 115%｜特殊怪比例高｜武器 8・醫療包 3' }
   };
+
+  const ENDLESS_AFFIXES = [
+    {
+      id: 'runner_rush',
+      name: '疾走狂潮',
+      icon: '⚡',
+      sigType: 'runner',
+      color: '#38bdf8',
+      desc: '疾走喪屍比例大增，全體移速額外 +15%（仍受波次上限控管）',
+      tip: '散彈槍擊退與預判走位優先，避免被貼身包抄'
+    },
+    {
+      id: 'exploder_express',
+      name: '自爆專列',
+      icon: '💣',
+      sigType: 'exploder',
+      color: '#fb923c',
+      desc: '自爆喪屍權重提高，倒數 0.35s 觸發更頻繁',
+      tip: '善用狙擊點殺或遠距引爆，切忌在窄巷硬扛連鎖'
+    },
+    {
+      id: 'heavy_armor',
+      name: '重甲壓境',
+      icon: '🛡️',
+      sigType: 'tank',
+      color: '#cbd5e1',
+      desc: '坦克喪屍提前大量混入，普通怪略減',
+      tip: '重裝坦克高血抗擊退，優先狙擊貫穿或 RPG 爆破'
+    }
+  ];
 
   const SFX = {
     ctx: null,
@@ -1967,8 +2151,8 @@
     sceneBadge: document.getElementById('sceneBadge'),
     sceneDesc: document.getElementById('sceneDesc'),
     toggleInfHp: document.getElementById('toggleInfHp'),
-    startHpRow: document.getElementById('startHpRow'),
     toggleInfWep: document.getElementById('toggleInfWep'),
+    infWeaponGrid: document.getElementById('infWeaponGrid'),
     startMainBtn: document.getElementById('startMainBtn'),
     openGuideBtn: document.getElementById('openGuideBtn'),
     closeGuideBtn: document.getElementById('closeGuideBtn'),
@@ -2210,10 +2394,12 @@
     lastDuskVariant: null,
     endlessCfg: {
       infHp: false,
-      startHp: 100,
       infWep: false,
+      infWeapons: { pistol: false, shotgun: false, mg: false, sniper: false, rpg: false, flame: false },
       types: ['normal', 'runner', 'tank', 'exploder']
     },
+    activeAffix: null,
+    lastAffixId: null,
     width: window.innerWidth,
     height: window.innerHeight,
     camX: WORLD_W / 2,
@@ -2280,8 +2466,13 @@
     },
 
     resize() {
-      this.width = window.innerWidth;
-      this.height = window.innerHeight;
+      const vv = window.visualViewport;
+      const vw = vv ? Math.round(vv.width) : window.innerWidth;
+      const vh = vv ? Math.round(vv.height) : window.innerHeight;
+      this.width = Math.max(1, vw || window.innerWidth);
+      this.height = Math.max(1, vh || window.innerHeight);
+      document.documentElement.style.setProperty('--app-h', this.height + 'px');
+      try { if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0); } catch (err) {}
       canvas.width = this.width;
       canvas.height = this.height;
       ctx.imageSmoothingEnabled = false;
@@ -2315,6 +2506,8 @@
       this.kills = 0;
       this.wave = 1;
       this.waveBuffer = 0;
+      this.activeAffix = null;
+      this.lastAffixId = null;
       this.calmTimer = this.mode === 'clear' ? 2.5 : 0;
       this.camZoom = this.getBaseZoom();
       this.targetZoom = this.camZoom;
@@ -2327,11 +2520,15 @@
       this.joystick.dx = 0;
       this.joystick.dy = 0;
 
-      const maxHp = (this.mode === 'endless' && !this.endlessCfg.infHp) ? this.endlessCfg.startHp : 100;
-      const infWep = (this.mode === 'endless' && this.endlessCfg.infWep);
+      const maxHp = 100;
+      const infWeapons = {};
+      WEAPONS.forEach(w => {
+        infWeapons[w.id] = (this.mode === 'endless' && Boolean(this.endlessCfg.infWeapons && this.endlessCfg.infWeapons[w.id]));
+      });
+      const infWep = WEAPONS.every(w => infWeapons[w.id]);
       const ammo = {};
       WEAPONS.forEach(w => {
-        if (infWep) ammo[w.id] = w.max;
+        if (infWeapons[w.id]) ammo[w.id] = w.max;
         else if (w.id === 'pistol') ammo[w.id] = 24;
         else if (w.id === 'shotgun') ammo[w.id] = 12;
         else ammo[w.id] = 0;
@@ -2345,6 +2542,7 @@
         maxHp: maxHp,
         infHp: (this.mode === 'endless' && this.endlessCfg.infHp),
         infWep: infWep,
+        infWeapons: infWeapons,
         ammo: ammo,
         curIdx: 0,
         cd: 0,
@@ -2384,8 +2582,11 @@
         this.spawnClearZombies(cfg);
       } else {
         this.totalToClear = 50;
-        if (!infWep) this.spawnPickupsBatch(10, 4, true);
-        else this.spawnPickupsBatch(0, 4, false);
+        const startWep = this.getEndlessWeaponCount(true);
+        const startMed = this.getEndlessMedkitCount(1, true);
+        if (startWep > 0 || startMed > 0) {
+          this.spawnPickupsBatch(startWep, startMed, startWep > 0);
+        }
         this.spawnEndlessWave(1);
       }
 
@@ -3035,12 +3236,37 @@
       }
     },
 
+    isWeaponInfinite(wid) {
+      return Boolean(this.player && this.player.infWeapons && this.player.infWeapons[wid]);
+    },
+
+    areAllWeaponsInfinite() {
+      return Boolean(this.player && this.player.infWeapons && WEAPONS.every(w => this.player.infWeapons[w.id]));
+    },
+
+    getEndlessWeaponCount(isStart) {
+      if (this.areAllWeaponsInfinite()) return 0;
+      return isStart ? 10 : 8;
+    },
+
+    getEndlessMedkitCount(waveNum, isStart) {
+      if (this.player && this.player.infHp) return 0;
+      if (isStart) return 4;
+      return Math.min(10, 3 + Math.floor(waveNum / 2));
+    },
+
     spawnPickupsBatch(weaponCount, medkitCount, includeStarterAdv) {
       const cx = WORLD_W / 2, cy = WORLD_H / 2;
       const list = [];
 
+      if (this.player && this.player.infHp) medkitCount = 0;
+      const poolIds = WEAPONS.map(w => w.id).filter(id => !this.isWeaponInfinite(id));
+      if (poolIds.length === 0) weaponCount = 0;
+
       if (includeStarterAdv && weaponCount > 0) {
-        const advId = Math.random() < 0.5 ? 'mg' : 'shotgun';
+        const advCandidates = ['mg', 'shotgun'].filter(id => !this.isWeaponInfinite(id));
+        const advPool = advCandidates.length > 0 ? advCandidates : poolIds;
+        const advId = advPool[Math.floor(Math.random() * advPool.length)];
         for (let tries = 0; tries < 30; tries++) {
           const ang = Math.random() * Math.PI * 2;
           const dist = 125 + Math.random() * 85;
@@ -3054,17 +3280,17 @@
         }
       }
 
-      if (weaponCount > 0) {
-        const allIds = WEAPONS.map(w => w.id);
-        for (let i = allIds.length - 1; i > 0; i--) {
+      if (weaponCount > 0 && poolIds.length > 0) {
+        const shuffled = poolIds.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const tmp = allIds[i]; allIds[i] = allIds[j]; allIds[j] = tmp;
+          const tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
         }
-        for (const wid of allIds) {
+        for (const wid of shuffled) {
           if (list.length < weaponCount) list.push(wid);
         }
         while (list.length < weaponCount) {
-          list.push(WEAPONS[Math.floor(Math.random() * WEAPONS.length)].id);
+          list.push(poolIds[Math.floor(Math.random() * poolIds.length)]);
         }
       }
 
@@ -3197,15 +3423,45 @@
       }
     },
 
+    pickEndlessAffix(allowedTypes) {
+      let pool = ENDLESS_AFFIXES.filter(a => allowedTypes.includes(a.sigType));
+      if (pool.length === 0) pool = ENDLESS_AFFIXES.slice();
+      if (pool.length > 1 && this.lastAffixId) {
+        const filtered = pool.filter(a => a.id !== this.lastAffixId);
+        if (filtered.length > 0) pool = filtered;
+      }
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      this.lastAffixId = picked.id;
+      return picked;
+    },
+
     spawnEndlessWave(waveNum) {
       const count = 50 + (waveNum - 1) * 10;
-      const spdMul = Math.min(1.5, 1 + (waveNum - 1) * 0.05);
+      let spdMul = Math.min(1.5, 1 + (waveNum - 1) * 0.05);
       const hpMul = 1 + (waveNum - 1) * 0.08;
       const allowed = this.endlessCfg.types.length ? this.endlessCfg.types : ['normal'];
       const px = this.player.x, py = this.player.y;
 
+      const isSpecial = (waveNum >= 10 && (waveNum - 10) % 3 === 0);
+      this.activeAffix = isSpecial ? this.pickEndlessAffix(allowed) : null;
+
+      const weights = {};
+      if (!this.activeAffix) {
+        allowed.forEach(t => { weights[t] = 25; });
+      } else if (this.activeAffix.id === 'runner_rush') {
+        spdMul = Math.min(1.5, spdMul * 1.15);
+        allowed.forEach(t => { weights[t] = (t === 'runner') ? 62 : 13; });
+      } else if (this.activeAffix.id === 'exploder_express') {
+        allowed.forEach(t => { weights[t] = (t === 'exploder') ? 55 : 15; });
+      } else if (this.activeAffix.id === 'heavy_armor') {
+        const heavyMap = { tank: 48, normal: 12, runner: 20, exploder: 20 };
+        allowed.forEach(t => { weights[t] = heavyMap[t] || 20; });
+      } else {
+        allowed.forEach(t => { weights[t] = 25; });
+      }
+
       for (let i = 0; i < count; i++) {
-        const typeKey = allowed[Math.floor(Math.random() * allowed.length)];
+        const typeKey = this.pickWeightedType(weights);
         for (let tries = 0; tries < 35; tries++) {
           const x = 70 + Math.random() * (WORLD_W - 140);
           const y = 70 + Math.random() * (WORLD_H - 140);
@@ -3215,13 +3471,34 @@
           break;
         }
       }
-      this.showBanner('第 ' + waveNum + ' 波開始！喪屍 ' + count + ' 隻');
+
+      if (this.activeAffix) {
+        this.showAffixBanner(waveNum, count, this.activeAffix);
+      } else {
+        this.showBanner('第 ' + waveNum + ' 波開始！喪屍 ' + count + ' 隻');
+      }
     },
 
     showBanner(text) {
+      ui.bannerMsg.classList.remove('affix-banner');
+      ui.bannerMsg.style.removeProperty('--affix-color');
       ui.bannerMsg.textContent = text;
       ui.bannerMsg.style.display = 'block';
       this.bannerTimer = 2.2;
+    },
+
+    showAffixBanner(waveNum, count, affix) {
+      ui.bannerMsg.classList.remove('affix-banner');
+      ui.bannerMsg.style.setProperty('--affix-color', affix.color || '#facc15');
+      ui.bannerMsg.innerHTML =
+        '<div class="affix-kicker">第 ' + waveNum + ' 波｜特殊詞綴｜喪屍 ' + count + ' 隻</div>' +
+        '<div class="affix-title">' + affix.icon + ' ' + affix.name + '</div>' +
+        '<div class="affix-desc">' + affix.desc + '</div>' +
+        '<div class="affix-tip">' + affix.tip + '</div>';
+      ui.bannerMsg.style.display = 'block';
+      void ui.bannerMsg.offsetWidth;
+      ui.bannerMsg.classList.add('affix-banner');
+      this.bannerTimer = 2.0;
     },
 
     addFloatText(x, y, text, color) {
@@ -3248,7 +3525,7 @@
       if (!this.player) return;
       const w = WEAPONS[idx];
       if (!w) return;
-      if (this.player.infWep || this.player.ammo[w.id] > 0) {
+      if (this.isWeaponInfinite(w.id) || this.player.ammo[w.id] > 0) {
         this.player.curIdx = idx;
         this.sniperScoping = false;
         this.sniperHolding = false;
@@ -3262,7 +3539,7 @@
       for (let step = 1; step <= WEAPONS.length; step++) {
         const idx = (this.player.curIdx + dir * step + WEAPONS.length) % WEAPONS.length;
         const w = WEAPONS[idx];
-        if (this.player.infWep || this.player.ammo[w.id] > 0) {
+        if (this.isWeaponInfinite(w.id) || this.player.ammo[w.id] > 0) {
           this.player.curIdx = idx;
           this.sniperScoping = false;
           this.sniperHolding = false;
@@ -3276,9 +3553,9 @@
     getActiveWeapon() {
       if (!this.player) return FIST_WEAPON;
       const w = WEAPONS[this.player.curIdx];
-      if (w && (this.player.infWep || this.player.ammo[w.id] > 0)) return w;
+      if (w && (this.isWeaponInfinite(w.id) || this.player.ammo[w.id] > 0)) return w;
       for (let i = 0; i < WEAPONS.length; i++) {
-        if (this.player.ammo[WEAPONS[i].id] > 0) {
+        if (this.isWeaponInfinite(WEAPONS[i].id) || this.player.ammo[WEAPONS[i].id] > 0) {
           this.player.curIdx = i;
           return WEAPONS[i];
         }
@@ -3367,7 +3644,7 @@
         return;
       }
 
-      if (!p.infWep) {
+      if (!this.isWeaponInfinite(w.id)) {
         p.ammo[w.id] = Math.max(0, p.ammo[w.id] - 1);
       }
 
@@ -3442,7 +3719,7 @@
         });
       }
 
-      if (!p.infWep && p.ammo[w.id] <= 0) {
+      if (!this.isWeaponInfinite(w.id) && p.ammo[w.id] <= 0) {
         this.sniperScoping = false;
         this.sniperHolding = false;
         this.sniperHoldTimer = 0;
@@ -4041,8 +4318,13 @@
         } else if (this.mode === 'endless') {
           if (this.waveBuffer <= 0) {
             this.waveBuffer = 2.0;
-            this.showBanner('第 ' + this.wave + ' 波清空！補給空投中...');
-            this.spawnPickupsBatch(this.player.infWep ? 0 : 8, 3, false);
+            const dropWep = this.getEndlessWeaponCount(false);
+            const dropMed = this.getEndlessMedkitCount(this.wave, false);
+            const msg = (dropWep === 0 && dropMed === 0)
+              ? ('第 ' + this.wave + ' 波清空！準備迎戰下一波...')
+              : ('第 ' + this.wave + ' 波清空！補給空投中...');
+            this.showBanner(msg);
+            if (dropWep > 0 || dropMed > 0) this.spawnPickupsBatch(dropWep, dropMed, false);
             this.spawnSceneBarrels(12);
           } else {
             this.waveBuffer -= dt;
@@ -4070,23 +4352,25 @@
       }
 
       if (this.mode === 'clear') {
-        ui.statusText.textContent = '殭屍剩餘：' + this.zombies.length + ' / ' + this.totalToClear;
+        ui.statusText.textContent = '喪屍剩餘：' + this.zombies.length + ' / ' + this.totalToClear;
       } else {
-        ui.statusText.textContent = '第 ' + this.wave + ' 波｜剩餘 ' + this.zombies.length + ' 隻';
+        const affixTag = this.activeAffix ? (' [' + this.activeAffix.name + ']') : '';
+        ui.statusText.textContent = '第 ' + this.wave + ' 波' + affixTag + '｜剩餘 ' + this.zombies.length + ' 隻';
       }
 
       let anyAmmo = false;
       WEAPONS.forEach((w, idx) => {
         const slot = slotEls[idx];
-        const count = p.infWep ? w.max : p.ammo[w.id];
+        const isInf = this.isWeaponInfinite(w.id);
+        const count = isInf ? w.max : p.ammo[w.id];
         if (count > 0) anyAmmo = true;
-        slot.ammoEl.textContent = p.infWep ? '∞' : String(count);
+        slot.ammoEl.textContent = isInf ? '∞' : String(count);
         const ratio = count / w.max;
         slot.barFill.style.width = (ratio * 100) + '%';
-        slot.barFill.style.background = ratio < 0.2 ? '#ef4444' : '#38bdf8';
+        slot.barFill.style.background = (!isInf && ratio < 0.2) ? '#ef4444' : '#38bdf8';
         slot.el.classList.toggle('empty', count <= 0);
         slot.el.classList.toggle('active', idx === p.curIdx && count > 0);
-        slot.el.classList.toggle('low-ammo', idx === p.curIdx && count > 0 && !p.infWep && ratio < 0.2);
+        slot.el.classList.toggle('low-ammo', idx === p.curIdx && count > 0 && !isInf && ratio < 0.2);
       });
       ui.fistNotice.style.display = anyAmmo ? 'none' : 'block';
 
@@ -4094,7 +4378,7 @@
       for (let step = 1; step <= WEAPONS.length; step++) {
         const idx = (p.curIdx + step) % WEAPONS.length;
         const w = WEAPONS[idx];
-        if (p.infWep || p.ammo[w.id] > 0) { nextName = w.shortName; break; }
+        if (this.isWeaponInfinite(w.id) || p.ammo[w.id] > 0) { nextName = w.shortName; break; }
       }
       ui.swNextLabel.textContent = nextName;
     },
@@ -5618,11 +5902,22 @@
     }
   };
 
+  function getCanvasLocalPoint(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: clientX - rect.left,
+      y: clientY - rect.top,
+      w: rect.width || Game.width,
+      h: rect.height || Game.height
+    };
+  }
+
   function updateAimFromScreen(clientX, clientY) {
-    Game.aimScreenX = clientX;
-    Game.aimScreenY = clientY;
+    const pt = getCanvasLocalPoint(clientX, clientY);
+    Game.aimScreenX = pt.x;
+    Game.aimScreenY = pt.y;
     if (Game.player) {
-      Game.player.aimAngle = Math.atan2(clientY - Game.height / 2, clientX - Game.width / 2);
+      Game.player.aimAngle = Math.atan2(pt.y - pt.h / 2, pt.x - pt.w / 2);
       Game.player.lastAimAt = performance.now();
       const ca = Math.cos(Game.player.aimAngle);
       if (Math.abs(ca) > 0.05) {
@@ -5634,13 +5929,14 @@
   canvas.addEventListener('pointerdown', (e) => {
     if (Game.state !== 'playing') return;
     SFX.init();
+    const pt = getCanvasLocalPoint(e.clientX, e.clientY);
     const j = Game.joystick;
-    const distJ = Math.hypot(e.clientX - j.baseX, e.clientY - j.baseY);
+    const distJ = Math.hypot(pt.x - j.baseX, pt.y - j.baseY);
     if (!j.active && distJ <= j.radius + 22) {
       j.active = true;
       j.pointerId = e.pointerId;
       const clamped = Math.min(distJ, j.radius);
-      const ang = Math.atan2(e.clientY - j.baseY, e.clientX - j.baseX);
+      const ang = Math.atan2(pt.y - j.baseY, pt.x - j.baseX);
       j.dx = (Math.cos(ang) * clamped) / j.radius;
       j.dy = (Math.sin(ang) * clamped) / j.radius;
       return;
@@ -5663,9 +5959,10 @@
     if (Game.state !== 'playing') return;
     const j = Game.joystick;
     if (j.active && e.pointerId === j.pointerId) {
-      const dist = Math.hypot(e.clientX - j.baseX, e.clientY - j.baseY);
+      const pt = getCanvasLocalPoint(e.clientX, e.clientY);
+      const dist = Math.hypot(pt.x - j.baseX, pt.y - j.baseY);
       const clamped = Math.min(dist, j.radius);
-      const ang = Math.atan2(e.clientY - j.baseY, e.clientX - j.baseX);
+      const ang = Math.atan2(pt.y - j.baseY, pt.x - j.baseX);
       j.dx = (Math.cos(ang) * clamped) / j.radius;
       j.dy = (Math.sin(ang) * clamped) / j.radius;
       return;
@@ -5740,7 +6037,7 @@
       btn.setAttribute('title', active ? '退出全螢幕' : '全螢幕切換');
     },
     showIosTip() {
-      try { window.scrollTo(0, 1); } catch (err) {}
+      try { window.scrollTo(0, 0); } catch (err) {}
       if (Game && typeof Game.showBanner === 'function') {
         Game.showBanner('iOS 請點「分享 → 加入主畫面」以全螢幕遊玩');
       }
@@ -5790,16 +6087,45 @@
   ui.fullscreenBtn.addEventListener('click', (e) => { e.stopPropagation(); Fullscreen.toggle(); });
   ui.switchWeaponBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); Game.cycleWeapon(1); });
 
+  let rotateTimers = [];
+  function syncViewportAfterRotate(resetOverlays) {
+    try { window.scrollTo(0, 0); } catch (err) {}
+    if (resetOverlays) {
+      document.querySelectorAll('.overlay-screen').forEach(el => {
+        el.scrollTop = 0;
+        const p = el.querySelector('.panel');
+        if (p) p.scrollTop = 0;
+        if (!el.classList.contains('hidden')) {
+          void el.offsetHeight;
+        }
+      });
+    }
+    Game.resize();
+  }
+  function scheduleRotateSync() {
+    rotateTimers.forEach(id => clearTimeout(id));
+    rotateTimers = [];
+    syncViewportAfterRotate(true);
+    rotateTimers.push(setTimeout(() => syncViewportAfterRotate(true), 120));
+    rotateTimers.push(setTimeout(() => syncViewportAfterRotate(true), 350));
+  }
+
   function onFullscreenChange() {
     Fullscreen.syncBtn();
-    Game.resize();
-    setTimeout(() => Game.resize(), 60);
+    scheduleRotateSync();
   }
   document.addEventListener('fullscreenchange', onFullscreenChange);
   document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-  window.addEventListener('orientationchange', () => {
-    setTimeout(() => Game.resize(), 120);
-  });
+  window.addEventListener('orientationchange', scheduleRotateSync);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => syncViewportAfterRotate(false));
+    window.visualViewport.addEventListener('scroll', () => {
+      if (window.visualViewport.offsetTop !== 0 || window.visualViewport.offsetLeft !== 0 || window.scrollY !== 0) {
+        try { window.scrollTo(0, 0); } catch (err) {}
+        Game.resize();
+      }
+    });
+  }
 
   ui.mapZoomInBtn.addEventListener('click', () => FullMapView.stepZoom(0.4));
   ui.mapZoomOutBtn.addEventListener('click', () => FullMapView.stepZoom(-0.4));
@@ -5846,19 +6172,41 @@
     Game.endlessCfg.infHp = !Game.endlessCfg.infHp;
     ui.toggleInfHp.textContent = Game.endlessCfg.infHp ? '開啟' : '關閉';
     ui.toggleInfHp.classList.toggle('on', Game.endlessCfg.infHp);
-    ui.startHpRow.style.display = Game.endlessCfg.infHp ? 'none' : 'flex';
   });
-  document.querySelectorAll('.hp-mini-btn').forEach(btn => {
+  function syncInfWepUI() {
+    const infMap = Game.endlessCfg.infWeapons;
+    let infCount = 0;
+    document.querySelectorAll('.wep-inf-btn').forEach(btn => {
+      const on = Boolean(infMap[btn.dataset.wid]);
+      btn.classList.toggle('on', on);
+      if (on) infCount++;
+    });
+    Game.endlessCfg.infWep = (infCount === WEAPONS.length);
+    if (infCount === WEAPONS.length) {
+      ui.toggleInfWep.textContent = '全部開啟';
+      ui.toggleInfWep.classList.add('on');
+    } else if (infCount > 0) {
+      ui.toggleInfWep.textContent = '自選 ' + infCount + '/6';
+      ui.toggleInfWep.classList.add('on');
+    } else {
+      ui.toggleInfWep.textContent = '關閉';
+      ui.toggleInfWep.classList.remove('on');
+    }
+  }
+  ui.toggleInfWep.addEventListener('click', () => {
+    const allOn = WEAPONS.every(w => Boolean(Game.endlessCfg.infWeapons[w.id]));
+    const nextVal = !allOn;
+    WEAPONS.forEach(w => { Game.endlessCfg.infWeapons[w.id] = nextVal; });
+    syncInfWepUI();
+  });
+  document.querySelectorAll('.wep-inf-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      Game.endlessCfg.startHp = parseInt(btn.dataset.hp, 10);
-      document.querySelectorAll('.hp-mini-btn').forEach(b => b.classList.toggle('active', b === btn));
+      const wid = btn.dataset.wid;
+      Game.endlessCfg.infWeapons[wid] = !Game.endlessCfg.infWeapons[wid];
+      syncInfWepUI();
     });
   });
-  ui.toggleInfWep.addEventListener('click', () => {
-    Game.endlessCfg.infWep = !Game.endlessCfg.infWep;
-    ui.toggleInfWep.textContent = Game.endlessCfg.infWep ? '開啟' : '關閉';
-    ui.toggleInfWep.classList.toggle('on', Game.endlessCfg.infWep);
-  });
+  syncInfWepUI();
   document.querySelectorAll('.z-type-cb').forEach(cb => {
     cb.addEventListener('change', () => {
       const checked = Array.from(document.querySelectorAll('.z-type-cb:checked')).map(x => x.value);
@@ -5898,7 +6246,7 @@
   ui.backMenuBtn.addEventListener('click', goMenu);
   ui.endMenuBtn.addEventListener('click', goMenu);
 
-  window.addEventListener('resize', () => Game.resize());
+  window.addEventListener('resize', () => syncViewportAfterRotate(false));
 
   let lastTime = 0;
   function loop(ts) {
